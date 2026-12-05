@@ -42,6 +42,12 @@
     LC_TIME = "ja_JP.UTF-8";
   };
 
+  fonts.fontconfig.defaultFonts = {
+    sansSerif = [ "Noto Sans" "Noto Sans CJK JP" ];
+    serif = [ "Noto Serif" "Noto Serif CJK JP" ];
+    monospace = [ "Hack" "Noto Sans Mono" "Noto Sans Mono CJK JP" ];
+  };
+
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";
