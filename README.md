@@ -28,3 +28,13 @@ sudo nixos-rebuild switch --flake .#nixos
 ```bash
 nix flake update
 ```
+
+## MicroVM
+
+After applying the NixOS configuration, you can start the `demo` VM manually. It uses QEMU/KVM with 1 vCPU and 1 GiB of RAM.
+
+```bash
+sudo systemctl start microvm@demo.service
+sudo journalctl -u microvm@demo.service -b
+sudo systemctl stop microvm@demo.service
+```
