@@ -7,6 +7,11 @@
 
     unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    microvm = {
+      url = "github:microvm-nix/microvm.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Official Herdr flake
     herdr.url = "github:herdrdev/herdr";
 
@@ -23,7 +28,7 @@
     };
   };
 
-  outputs = { nixpkgs, unstable, herdr, home-manager, plasma-manager, ... }:
+  outputs = { nixpkgs, unstable, microvm, herdr, home-manager, plasma-manager, ... }:
     let
       system = "x86_64-linux";
 
@@ -44,6 +49,21 @@
         modules = [
           ./configuration.nix
           ./apps.nix
+
+          microvm.nixosModules.host
+          {
+            microvm.vms.demo = {
+              autostart = false;
+              config = {
+                system.stateVersion = "26.11";
+                microvm = {
+                  hypervisor = "qemu";
+                  vcpu = 1;
+                  mem = 1024;
+                };
+              };
+            };
+          }
 
           home-manager.nixosModules.home-manager
           {
